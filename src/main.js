@@ -1,5 +1,9 @@
 import { createGame, playMove } from './game.js';
 
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register(new URL('../service-worker.js', import.meta.url)).catch(() => {});
+}
+
 const boardElement = document.querySelector('#board');
 const cells = [...document.querySelectorAll('.cell')];
 const turnLabel = document.querySelector('#turn-label');
